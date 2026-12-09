@@ -221,7 +221,7 @@ section .lede{
 .timeline-item .when{
   color: var(--marsh);
   font-size: 0.9rem;
-  padding-top: 3px;
+  padding-top: 15px;
 }
 .timeline-item h3{
   font-size: 1.1rem;
