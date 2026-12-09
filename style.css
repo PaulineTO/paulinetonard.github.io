@@ -147,6 +147,37 @@ header.hero .role{
   font-weight: 600;
 }
 .btn.primary:hover{ background: #dab233; }
+
+
+.formation-titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.formation-titre h3 {
+  margin: 0;
+}
+
+.formation-titre img {
+  width: 65px;
+  height: 55px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@media (max-width: 650px) {
+  .formation-titre {
+    align-items: flex-start;
+  }
+
+  .formation-titre img {
+    width: 50px;
+    height: 45px;
+  }
+}
+
 /* ---------- Tide divider ---------- */
 .tide-divider{
   display: block;
