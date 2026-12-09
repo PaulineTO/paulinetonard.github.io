@@ -13,6 +13,7 @@
   --line:      rgba(237, 230, 214, 0.12);
   --max-w:     760px;
   --radius:    3px;
+  --logo-h:    56px;  /* hauteur de la ligne titre/date/logo */
 }
 *{ box-sizing: border-box; }
 html{
@@ -148,34 +149,30 @@ header.hero .role{
 }
 .btn.primary:hover{ background: #dab233; }
 
-
-.formation-titre {
+/* ---------- Titre de formation / stage + logo ---------- */
+.formation-titre{
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 20px;
+  min-height: var(--logo-h);   /* même hauteur que la colonne de la date */
 }
-
-.formation-titre h3 {
+.formation-titre h3{
   margin: 0;
 }
-
-.formation-titre img {
-  width: 65px;
-  height: 55px;
+.formation-titre img{
+  width: 80px;
+  height: var(--logo-h);
   object-fit: contain;
+  object-position: right center;  /* tous les logos alignés à droite */
   flex-shrink: 0;
 }
-
-@media (max-width: 650px) {
-  .formation-titre {
-    align-items: flex-start;
-  }
-
-  .formation-titre img {
-    width: 50px;
-    height: 45px;
-  }
+/* Pastille claire pour les logos sombres (ex. UBO : noir sur fond sombre) */
+.formation-titre img.logo-clair{
+  background: var(--text);
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  object-position: center;
 }
 
 /* ---------- Tide divider ---------- */
@@ -219,9 +216,12 @@ section .lede{
 }
 .timeline-item:last-child{ border-bottom: 1px solid var(--line); }
 .timeline-item .when{
+  display: flex;
+  align-items: center;          /* date centrée sur la même ligne que le titre */
+  min-height: var(--logo-h);
+  padding-top: 0;
   color: var(--marsh);
   font-size: 0.9rem;
-  padding-top: 15px;
 }
 .timeline-item h3{
   font-size: 1.1rem;
@@ -255,7 +255,7 @@ section .lede{
   margin: 0 0 8px 0;
 }
 .project .link{ font-size: 0.9rem; }
-/* ===== NOUVEAU : Texte + figures côte à côte ===== */
+/* ===== Texte + figures côte à côte ===== */
 .projet-contenu {
   display: flex;
   gap: 2rem;
@@ -429,9 +429,12 @@ footer{
 }
 /* ---------- Responsive ---------- */
 @media (max-width: 700px){
+  :root{ --logo-h: 46px; }
   nav ul{ gap: 16px; }
   header.hero{ padding: 80px 0 56px; }
   .timeline-item{ grid-template-columns: 1fr; gap: 4px; }
+  .timeline-item .when{ min-height: 0; }   /* date au-dessus du titre : pas de hauteur forcée */
+  .formation-titre img{ width: 64px; }
   /* Sur mobile : figures en dessous du texte */
   .projet-contenu {
     flex-direction: column;
