@@ -281,12 +281,6 @@ section .lede{
   margin: 0 0 8px 0;
 }
 .project .link{ font-size: 0.9rem; }
-/* Section communications : pas de traits autour du bloc (le trait sous les tags venait du border-top de .project) */
-#communications .project{
-  border-top: none;
-  border-bottom: none;
-  padding-top: 8px;
-}
 /* Date dans un bloc projet / communication */
 .project .when{
   color: var(--marsh);
