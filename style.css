@@ -210,18 +210,22 @@ section .lede{
 .timeline-item{
   display: grid;
   grid-template-columns: 96px 1fr;
-  align-items: start;           /* aucune colonne ne s'étire sur toute la hauteur */
-  gap: 20px;
+  align-items: center;
+  column-gap: 20px;
+  row-gap: 0;
   padding: 20px 0;
   border-top: 1px solid var(--line);
 }
+/* Le <div> sans classe qui contient titre + texte + tags "disparaît" :
+   ses enfants deviennent des éléments de la grille, dans la colonne 2.
+   Date et titre se retrouvent ainsi dans la MÊME ligne de grille. */
+.timeline-item > div:last-child{ display: contents; }
+.timeline-item > div:last-child > *{ grid-column: 2; }
 .timeline-item:last-child{ border-bottom: 1px solid var(--line); }
 .timeline-item .when{
-  align-self: start;            /* ne s'étire pas sur toute la hauteur de la ligne */
-  display: flex;
-  align-items: center;          /* date centrée sur la même ligne que le titre */
-  min-height: var(--logo-h);
-  padding-top: 0;
+  grid-column: 1;
+  grid-row: 1;                  /* même ligne que le titre */
+  align-self: center;
   color: var(--marsh);
   font-size: 0.9rem;
 }
@@ -434,8 +438,9 @@ footer{
   :root{ --logo-h: 46px; }
   nav ul{ gap: 16px; }
   header.hero{ padding: 80px 0 56px; }
-  .timeline-item{ grid-template-columns: 1fr; gap: 4px; }
-  .timeline-item .when{ min-height: 0; }   /* date au-dessus du titre : pas de hauteur forcée */
+  .timeline-item{ grid-template-columns: 1fr; column-gap: 0; }
+  .timeline-item > div:last-child > *{ grid-column: 1; }
+  .timeline-item .when{ grid-column: 1; grid-row: auto; margin-bottom: 4px; }  /* date au-dessus du titre */
   .formation-titre img{ width: 64px; }
   /* Sur mobile : figures en dessous du texte */
   .projet-contenu {
