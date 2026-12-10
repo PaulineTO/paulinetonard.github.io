@@ -281,6 +281,20 @@ section .lede{
   margin: 0 0 8px 0;
 }
 .project .link{ font-size: 0.9rem; }
+/* Section communications : pas de traits autour du bloc (le trait sous les tags venait du border-top de .project) */
+#communications .project{
+  border-top: none;
+  border-bottom: none;
+  padding-top: 8px;
+}
+/* Date dans un bloc projet / communication */
+.project .when{
+  color: var(--marsh);
+  font-size: 0.9rem;
+  margin: 12px 0 8px;
+}
+/* En-tête de projet : le titre peut être long, on garde les logos à droite */
+.project .formation-titre h3{ flex: 1; min-width: 0; }
 /* ===== Texte + figures côte à côte ===== */
 .projet-contenu {
   display: flex;
