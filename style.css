@@ -210,6 +210,7 @@ section .lede{
 .timeline-item{
   display: grid;
   grid-template-columns: 96px 1fr;
+  align-items: start;           /* aucune colonne ne s'étire sur toute la hauteur */
   gap: 20px;
   padding: 20px 0;
   border-top: 1px solid var(--line);
