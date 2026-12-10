@@ -216,6 +216,7 @@ section .lede{
 }
 .timeline-item:last-child{ border-bottom: 1px solid var(--line); }
 .timeline-item .when{
+  align-self: start;            /* ne s'étire pas sur toute la hauteur de la ligne */
   display: flex;
   align-items: center;          /* date centrée sur la même ligne que le titre */
   min-height: var(--logo-h);
