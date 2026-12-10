@@ -167,6 +167,26 @@ header.hero .role{
   object-position: right center;  /* tous les logos alignés à droite */
   flex-shrink: 0;
 }
+/* Plusieurs logos côte à côte (ex. OFB + ENSTA) */
+.formation-titre .logos{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.formation-titre .logos img{
+  width: auto;
+  max-width: 72px;
+  height: var(--logo-h);
+  object-position: center;
+}
+/* Sous-titres de la section parcours (Formations / Stages / ...) */
+.timeline-heading{
+  font-size: 1.05rem;
+  color: var(--amber);
+  margin: 44px 0 14px;
+}
+.timeline-heading:first-of-type{ margin-top: 0; }
 /* Pastille claire pour les logos sombres (ex. UBO : noir sur fond sombre) */
 .formation-titre img.logo-clair{
   background: var(--text);
@@ -442,6 +462,7 @@ footer{
   .timeline-item > div:last-child > *{ grid-column: 1; }
   .timeline-item .when{ grid-column: 1; grid-row: auto; margin-bottom: 4px; }  /* date au-dessus du titre */
   .formation-titre img{ width: 64px; }
+  .formation-titre .logos img{ width: auto; max-width: 52px; }
   /* Sur mobile : figures en dessous du texte */
   .projet-contenu {
     flex-direction: column;
