@@ -222,9 +222,6 @@ section .lede{
   margin-bottom: 36px;
 }
 /* ---------- Timeline (parcours) ---------- */
-#parcours h2::after {
-  display: none;
-}
 .timeline{
   display: flex;
   flex-direction: column;
@@ -244,7 +241,6 @@ section .lede{
    Date et titre se retrouvent ainsi dans la MÊME ligne de grille. */
 .timeline-item > div:last-child{ display: contents; }
 .timeline-item > div:last-child > *{ grid-column: 2; }
-.timeline-item:last-child{ border-bottom: 1px solid var(--line); }
 .timeline-item .when{
   grid-column: 1;
   grid-row: 1;                  /* même ligne que le titre */
@@ -262,7 +258,6 @@ section .lede{
   padding: 28px 0;
   border-top: 1px solid var(--line);
 }
-.project:last-child{ border-bottom: 1px solid var(--line); }
 .project h3{
   font-size: 1.25rem;
   color: var(--text);
